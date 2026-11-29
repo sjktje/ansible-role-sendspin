@@ -94,6 +94,12 @@ To select another release, change `sendspin_version` and rerun the playbook. Tha
 release must provide a matching Linux `.deb` and `SHA256SUMS` file using the
 upstream naming scheme.
 
+## Pairing
+
+After installation, pair the player with your Sendspin server using the
+[upstream pairing instructions](https://github.com/Sendspin/sendspin-cpp-cli/wiki/Pairing-a-Player).
+Pairing is required by default and is not managed by this role.
+
 ## Troubleshooting
 
 Inspect the service and its logs on the target host:
