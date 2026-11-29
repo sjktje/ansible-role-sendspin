@@ -1,10 +1,6 @@
 ---
-_sendspin_architecture_map:
-  aarch64: arm64
-  x86_64: x86_64
-
 _sendspin_package_architecture: >-
-  {{ _sendspin_architecture_map[ansible_facts['architecture']] }}
+  {{ _sendspin_dpkg_architecture.stdout | trim }}
 
 _sendspin_package_filename: >-
   sendspin-cli-{{ sendspin_version }}-linux-{{ _sendspin_package_architecture }}.deb

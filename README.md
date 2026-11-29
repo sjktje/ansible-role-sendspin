@@ -5,13 +5,26 @@ as a systemd service for synchronised audio playback.
 
 ## Requirements
 
-- A Debian-family target host using systemd.
-- An `x86_64` or `aarch64` processor.
+- Raspberry Pi OS Trixie using systemd and 64-bit ARM userland (`arm64`).
 - Ansible fact gathering enabled.
 - Root privileges, typically through `become: true`.
 - An audio output device configured on the target host.
 
 The role uses only `ansible.builtin` modules; no additional collections are required.
+
+Support is currently limited to the tested platform: 64-bit Raspberry Pi OS
+Trixie. Other Debian Trixie ARM64 systems may work but have not been tested.
+The role checks OS compatibility and userland architecture, not Raspberry Pi
+hardware identity. Galaxy metadata lists Debian `trixie` as the underlying platform.
+
+To check the userland architecture on the target host:
+
+```sh
+dpkg --print-architecture
+```
+
+The result must be `arm64`. A 64-bit kernel with 32-bit (`armhf`) userland is not
+supported, even if `uname -m` reports `aarch64`.
 
 ## Role Variables
 
@@ -89,5 +102,6 @@ systemctl status sendspin-cli.service
 journalctl -u sendspin-cli.service -f
 ```
 
-The initial assertion fails if the host is not a Debian-family system using
-systemd, its architecture is unsupported, or `sendspin_audio_device` is empty.
+Host validation fails if the host is not a Debian-family Trixie system using
+systemd, its userland package architecture is not `arm64`, or
+`sendspin_audio_device` is empty.
