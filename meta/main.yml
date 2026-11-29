@@ -1,0 +1,22 @@
+---
+galaxy_info:
+  namespace: sjktje
+  role_name: sendspin
+  author: Svante Kvarnström
+  description: Install and configure the Sendspin C++ client as a systemd service.
+  license: BSD-3-Clause
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+  galaxy_tags:
+    - audio
+    - music
+    - sendspin
+    - systemd
+
+dependencies: []
