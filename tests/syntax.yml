@@ -1,0 +1,6 @@
+---
+- name: Validate Sendspin role syntax
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: "{{ playbook_dir }}/.." # noqa: role-name[path] - Validate this checkout without installing it.

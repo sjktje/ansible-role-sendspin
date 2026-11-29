@@ -1,0 +1,32 @@
+---
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Lint and syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install validation tools
+        run: python -m pip install ansible-core 'ansible-lint>=26,<27'
+
+      - name: Lint role
+        run: ansible-lint
+
+      - name: Check role syntax
+        run: ansible-playbook --syntax-check -i localhost, tests/syntax.yml

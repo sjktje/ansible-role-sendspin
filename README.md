@@ -112,3 +112,16 @@ journalctl -u sendspin-cli.service -f
 Host validation fails if the host is not a Debian-family Trixie system using
 systemd, its userland package architecture is not `arm64`, or
 `sendspin_audio_device` is empty.
+
+## Development
+
+GitHub Actions runs Ansible linting and syntax checks on pushes and pull requests.
+To run the same checks locally:
+
+```sh
+python -m pip install ansible-core 'ansible-lint>=26,<27'
+ansible-lint
+ansible-playbook --syntax-check -i localhost, tests/syntax.yml
+```
+
+These are static checks; they do not install Sendspin or test audio playback.
