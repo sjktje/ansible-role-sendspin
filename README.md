@@ -36,6 +36,8 @@ Override these variables in your inventory, group vars, host vars or playbook.
 | `sendspin_version` | `"1.0.1"` | Release version to install, without the leading `v`. |
 | `sendspin_player_name` | `"{{ inventory_hostname_short \| replace('-', ' ') }}"` | Friendly player name. Spaces are supported. By default, dashes in the short inventory hostname become spaces. |
 | `sendspin_audio_device` | `""` | Audio output device written to the client's `output` setting. Must be set to a non-empty string. |
+| `sendspin_alsa_mixer` | `""` | Optional ALSA hardware mixer in `<card>:<control>` format. Empty leaves software volume control enabled. |
+| `sendspin_alsa_mixer_curve` | `"spec"` | Hardware mixer volume curve: `spec` or `cubic`. Only written when `sendspin_alsa_mixer` is set. |
 
 The player name is derived from the **inventory hostname**, not the target host's
 system hostname. For example, `living-room.example.com` becomes `living room`.
@@ -71,12 +73,21 @@ supported by the C++ client on that host:
 ---
 sendspin_player_name: "Living Room"
 sendspin_audio_device: "alsa:hw:CARD=sndrpihifiberry,DEV=0"
+sendspin_alsa_mixer: "sndrpihifiberry:Digital"
+sendspin_alsa_mixer_curve: "cubic"
 ```
 
 This example uses the tested HiFiBerry output. Choose the appropriate device for
 your hardware; run `sendspin-cli -l` on the target host to list available devices.
 See the [upstream documentation](https://github.com/Sendspin/sendspin-cpp-cli)
 for supported audio outputs and device configuration.
+
+With an ALSA output, `sendspin_alsa_mixer` directs volume and mute changes to the
+hardware mixer instead of applying software gain. If the mixer cannot be opened
+or set, Sendspin falls back to software gain. The `cubic` curve makes the volume
+mapping track alsamixer's slider; `spec` uses Sendspin's default perceived-loudness
+curve. See [upstream configuration](https://github.com/Sendspin/sendspin-cpp-cli/wiki/Configuration#every-key)
+for details.
 
 ## Managed Resources
 
@@ -86,7 +97,7 @@ The role:
 - Downloads the selected release's `.deb` into `/var/cache/apt/archives/`.
 - Verifies the download against the release's `SHA256SUMS` file.
 - Installs the package through APT.
-- Writes the player name and audio output to `/etc/sendspin-cli.conf`.
+- Writes the player name, audio output and optional ALSA mixer settings to `/etc/sendspin-cli.conf`.
 - Enables and starts `sendspin-cli.service`.
 - Restarts the service when the package or configuration changes.
 

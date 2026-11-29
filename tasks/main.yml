@@ -6,6 +6,8 @@
       - ansible_facts['distribution_release'] == 'trixie'
       - ansible_facts['service_mgr'] == 'systemd'
       - sendspin_audio_device | length > 0
+      - sendspin_alsa_mixer is string
+      - sendspin_alsa_mixer_curve in ['spec', 'cubic']
     quiet: true
 
 - name: Read the userland package architecture
