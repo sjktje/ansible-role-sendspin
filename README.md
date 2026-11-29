@@ -70,11 +70,12 @@ supported by the C++ client on that host:
 ```yaml
 ---
 sendspin_player_name: "Living Room"
-sendspin_audio_device: "default"
+sendspin_audio_device: "alsa:hw:CARD=sndrpihifiberry,DEV=0"
 ```
 
-The `default` output is illustrative; choose the appropriate output for your
-audio setup. See the [upstream documentation](https://github.com/Sendspin/sendspin-cpp-cli)
+This example uses the tested HiFiBerry output. Choose the appropriate device for
+your hardware; run `sendspin-cli -l` on the target host to list available devices.
+See the [upstream documentation](https://github.com/Sendspin/sendspin-cpp-cli)
 for supported audio outputs and device configuration.
 
 ## Managed Resources
