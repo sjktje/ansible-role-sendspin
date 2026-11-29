@@ -1,0 +1,46 @@
+---
+- name: Ensure the host is supported
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] == 'Debian'
+      - ansible_facts['service_mgr'] == 'systemd'
+      - ansible_facts['architecture'] in _sendspin_architecture_map
+      - sendspin_audio_device | length > 0
+    quiet: true
+
+- name: Install package management dependencies
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - xz-utils
+    state: present
+
+- name: Download Sendspin package
+  ansible.builtin.get_url:
+    url: "{{ _sendspin_release_url }}/{{ _sendspin_package_filename }}"
+    dest: "/var/cache/apt/archives/{{ _sendspin_package_filename }}"
+    checksum: "sha256:{{ _sendspin_release_url }}/SHA256SUMS"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install Sendspin package
+  ansible.builtin.apt:
+    deb: "/var/cache/apt/archives/{{ _sendspin_package_filename }}"
+    state: present
+  notify: Restart Sendspin
+
+- name: Configure Sendspin
+  ansible.builtin.template:
+    src: sendspin-cli.conf.j2
+    dest: /etc/sendspin-cli.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Sendspin
+
+- name: Enable and start Sendspin
+  ansible.builtin.systemd_service:
+    name: sendspin-cli.service
+    enabled: true
+    state: started

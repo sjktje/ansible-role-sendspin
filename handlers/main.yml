@@ -1,0 +1,5 @@
+---
+- name: Restart Sendspin
+  ansible.builtin.systemd_service:
+    name: sendspin-cli.service
+    state: restarted

@@ -1,0 +1,13 @@
+---
+_sendspin_architecture_map:
+  aarch64: arm64
+  x86_64: x86_64
+
+_sendspin_package_architecture: >-
+  {{ _sendspin_architecture_map[ansible_facts['architecture']] }}
+
+_sendspin_package_filename: >-
+  sendspin-cli-{{ sendspin_version }}-linux-{{ _sendspin_package_architecture }}.deb
+
+_sendspin_release_url: >-
+  https://github.com/Sendspin/sendspin-cpp-cli/releases/download/v{{ sendspin_version }}

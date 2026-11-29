@@ -1,0 +1,6 @@
+---
+sendspin_version: "1.0.1"
+
+sendspin_player_name: "{{ inventory_hostname_short | replace('-', ' ') }}"
+
+sendspin_audio_device: ""
